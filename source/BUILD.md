@@ -1,8 +1,15 @@
-# NetSurf for Batocera: source and build notes
+# NetSilver for Batocera: source and build notes
 
-The `nsfb` binary shipped in `netsurf-batocera.tgz` is **NetSurf 3.11** (the framebuffer
-frontend) with local modifications. NetSurf is licensed under the **GNU GPL v2**; this
-folder provides the corresponding source changes.
+**NetSilver** is a modified build of **NetSurf 3.11** (the framebuffer frontend). The `nsfb`
+binary shipped in `netsilver-batocera.tgz` is that build. NetSurf is licensed under the
+**GNU GPL v2**; this folder provides the corresponding source changes. NetSilver is not
+an official NetSurf release and is not endorsed by the NetSurf project; the engine, its name
+and the `about:` pages remain credited to NetSurf.
+
+Names kept from upstream on purpose: the `nsfb` binary, the hidden `.netsurf/` configuration
+folder inside the data directory, the `NETSURFRES` / `NETSURF_DOWNLOAD_DIR` environment variables and
+the browser's user-agent string. Before the rename the program lived in `/userdata/system/netsurf`;
+the installer moves that folder to `/userdata/system/netsilver` and removes the old launchers.
 
 ## Upstream
 
@@ -24,7 +31,7 @@ folder provides the corresponding source changes.
 - an interface language setting (Italian, English, Spanish, French, German);
 - a redesigned toolbar: vector icons drawn at any size, a rounded URL field, a ring throbber
   and rounded scrollbars, coloured by the selected theme;
-- a simple `key=value` settings file, `/userdata/system/netsurf/data/settings.conf`,
+- a simple `key=value` settings file, `/userdata/system/netsilver/data/settings.conf`,
   shared with the joypad menu (e.g. `homepage=`); the directory can be overridden at build
   time with `-DNSFB_DATA_DIR=\"...\"` (used for a local preview build);
 - clipboard and text-field tweaks needed by the virtual keyboard.
@@ -71,12 +78,9 @@ programs on top of SDL2 (Wayland on Batocera).
 
 ## Building
 
-`build-netsurf.sh` rebuilds `nsfb` from the pristine tarball plus the patch. It was run
-from scratch on Ubuntu (WSL2), cross-compiling with `aarch64-linux-gnu-gcc` 15.2, and produced a
-working `nsfb`: stripped, it has the same size as the shipped binary and its executable code
-differs by only 2 bytes. The rest of the difference is in `.rodata` and the build-id (the
-build directory path is embedded in the binary); the cause of the `.rodata` differences was not
-investigated, so the build is not bit-for-bit reproducible.
+`build-netsilver.sh` rebuilds `nsfb` from the pristine tarball plus the patch, cross-compiling
+with `aarch64-linux-gnu-gcc` 15.2 on Ubuntu (WSL2). The build embeds the build directory path, so it is
+not bit-for-bit reproducible.
 
 Requirements (set the paths in the CONFIG block of the script):
 
@@ -93,4 +97,4 @@ FreeType fonts (DejaVu), WebP/video/SVG/BMP/GIF/PDF off, serial `-j1`, and an em
 stub (glibc provides iconv).
 
 To install: copy the stripped `nsfb` and `netsurf/frontends/framebuffer/res/` to
-`/userdata/system/netsurf/` (`res/` as `res`), as the installer does.
+`/userdata/system/netsilver/` (`res/` as `res`), as the installer does.

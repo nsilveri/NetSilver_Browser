@@ -1,6 +1,6 @@
 #!/bin/bash
-# Rebuild nsfb (NetSurf 3.11 framebuffer/SDL, aarch64) from the pristine tarball + the patch.
-# Usage: ./build-netsurf.sh /path/to/netsurf-all-3.11.tar.gz /path/to/netsurf-3.11-framebuffer-joypad.patch
+# Rebuild nsfb (NetSilver = NetSurf 3.11 framebuffer/SDL, aarch64) from the pristine tarball + the patch.
+# Usage: ./build-netsilver.sh /path/to/netsurf-all-3.11.tar.gz /path/to/netsurf-3.11-framebuffer-joypad.patch
 # Verified on Ubuntu (WSL2) with aarch64-linux-gnu-gcc 15.2. Adjust the paths in the CONFIG block.
 set -e
 TARBALL=$(realpath "$1"); PATCH=$(realpath "$2")
@@ -37,7 +37,7 @@ make CC=aarch64-linux-gnu-gcc TARGET=framebuffer HOST=aarch64-linux-gnu -j1 \
   BUILD_LIBPNG_CFLAGS="-I$HOST_TOOLS/usr/include" BUILD_LIBPNG_LDFLAGS="-L$HOST_TOOLS/lib -lpng" \
   NETSURF_USE_DUKTAPE=YES NETSURF_USE_JS=YES NETSURF_USE_MOZJS=NO \
   NETSURF_FB_FRONTEND=sdl NETSURF_FB_FONTLIB=freetype \
-  NETSURF_FB_FONTPATH=/usr/share/fonts/dejavu:/userdata/system/netsurf/res/fonts:/usr/share/fonts/truetype/dejavu \
+  NETSURF_FB_FONTPATH=/usr/share/fonts/dejavu:/userdata/system/netsilver/res/fonts:/usr/share/fonts/truetype/dejavu \
   NETSURF_FB_FONT_CURSIVE=DejaVuSerif.ttf NETSURF_FB_FONT_FANTASY=DejaVuSans-Bold.ttf \
   NETSURF_USE_WEBP=NO NETSURF_USE_VIDEO=NO NETSURF_USE_RSVG=NO NETSURF_USE_NSSVG=NO NETSURF_USE_BMP=NO \
   NETSURF_USE_GIF=NO NETSURF_USE_HARU_PDF=NO NETSURF_USE_LIBICONV_PLUG=NO

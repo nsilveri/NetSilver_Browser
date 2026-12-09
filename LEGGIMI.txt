@@ -1,5 +1,5 @@
-NetSurf for Batocera - installer for Windows
-============================================
+NetSilver for Batocera - installer for Windows
+=============================================
 
 What you need
 - Windows 10/11 with the "OpenSSH Client" (usually already enabled).
@@ -7,13 +7,13 @@ What you need
 - The Batocera SSH password (default: linux).
 
 How to use it
-1. Double-click Installa-NetSurf.bat
+1. Double-click Installa-NetSilver.bat
 2. Enter the device's IP address (or "batocera"), then choose:
    1) Install / update   2) Uninstall   3) Test the connection
    4) Back up data to the PC   5) Restore a backup
 3. Enter the password when asked (only once).
-4. Choose where NetSurf appears: as a system on the main screen (default) or in the Ports menu.
-5. On Batocera: open NetSurf from the main screen (or Ports menu -> NetSurf).
+4. Choose where NetSilver appears: as a system on the main screen (default) or in the Ports menu.
+5. On Batocera: open NetSilver from the main screen (or Ports menu -> NetSilver).
 
 Updating
 Run the installer again and choose "1": it replaces only the program and its resources.
@@ -21,10 +21,16 @@ Installing again with the other choice (system / port) switches the entry.
 History, bookmarks, settings, download rules and downloaded files are NOT touched.
 
 What gets copied to the device
-- /userdata/system/netsurf/   program (nsfb), libraries, resources
-- /userdata/roms/netsurf/NetSurf.sh + /userdata/system/configs/emulationstation/es_systems_netsurf.cfg
-  (system on the main screen), or /userdata/roms/ports/NetSurf.sh (Ports menu)
-Your data lives in /userdata/system/netsurf/data and /userdata/system/netsurf/downloads.
+- /userdata/system/netsilver/   program (nsfb), libraries, resources
+- /userdata/roms/netsilver/NetSilver.sh + /userdata/system/configs/emulationstation/es_systems_netsilver.cfg
+  (system on the main screen), or /userdata/roms/ports/NetSilver.sh (Ports menu)
+Your data lives in /userdata/system/netsilver/data and /userdata/system/netsilver/downloads.
+
+Coming from NetSurf
+If you installed this browser when it was still called NetSurf, just run the installer: the old
+folder (/userdata/system/netsurf) is moved to /userdata/system/netsilver with all your history,
+bookmarks, settings and downloads, and the old launchers / menu entry are removed.
+Old backups (netsurf-backup-*.tgz) can still be restored.
 
 Backup
 Option 4 saves history, bookmarks, settings and download rules (and, if you want, the
@@ -32,5 +38,5 @@ downloads folder too) to a file in the 'backup' folder next to the script.
 Option 5 puts it back on the device (replacing the current data).
 
 License and source
-NetSurf 3.11 (GPLv2) with joypad patches; the patch and build notes are in the 'source' folder.
+NetSilver is a modified build of NetSurf 3.11 (GPLv2) with joypad patches; the patch and build notes are in the 'source' folder.
 Includes sdl12-compat (zlib license) and DejaVu fonts.
