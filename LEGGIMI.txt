@@ -30,3 +30,7 @@ Backup
 Option 4 saves history, bookmarks, settings and download rules (and, if you want, the
 downloads folder too) to a file in the 'backup' folder next to the script.
 Option 5 puts it back on the device (replacing the current data).
+
+License and source
+NetSurf 3.11 (GPLv2) with joypad patches; the patch and build notes are in the 'source' folder.
+Includes sdl12-compat (zlib license) and DejaVu fonts.
