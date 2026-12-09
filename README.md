@@ -19,6 +19,10 @@ The interface is available in Italian, English, Spanish, French and German. Capt
 
 ![On-screen keyboard](screenshots/keyboard-dark.png)
 
+The SELECT button opens the quick actions popup (back, forward, reload, stop, home, bookmark...):
+
+![Quick actions popup](screenshots/actions-select.png)
+
 ## Install (from Windows)
 
 1. Clone or download this repository.
