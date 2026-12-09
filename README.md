@@ -84,6 +84,10 @@ Over-the-air updates: the popup shown at start-up when a newer version exists, t
 |---|---|
 | ![Install confirmation](screenshots/update-confirm.png) | ![Restart confirmation](screenshots/update-restart.png) |
 
+The About popup (Settings > About) shows the logo, the installed version and the project address; the logo also sits in the top bar and turns into a spinning ring while a page loads:
+
+![About](screenshots/about.png)
+
 
 ## Install (from Windows)
 
