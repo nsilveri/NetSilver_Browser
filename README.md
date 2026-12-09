@@ -11,7 +11,7 @@ It is not an official NetSurf release and is not endorsed by the NetSurf project
 - **Full joypad control**: START opens the menu, a virtual keyboard fills text fields and URLs, SELECT opens a
   quick actions popup, and a hints strip at the bottom shows what each button does. Every browsing action can
   be remapped, and the strip can use Xbox, Nintendo or PlayStation button names and colours.
-- **Overview zoom** (HK button) to move around big pages with the stick.
+- **Overview zoom** (HK button) to move around big pages with the stick, see [Overview zoom](#overview-zoom).
 - **Bookmarks, history and downloads** from the menu, a choice of search engines, a home page setting and a
   JavaScript on/off switch (off by default, for speed).
 - **Five colour themes**, adjustable bar size, and an interface in Italian, English, Spanish, French or German.
@@ -88,6 +88,16 @@ The About popup (Settings > About) shows the logo, the installed version and the
 
 ![About](screenshots/about.png)
 
+
+## Overview zoom
+
+Big pages are hard to read on a small screen, so the **HK** button shows the whole page zoomed out (40% by default,
+changeable in Settings > Overview zoom). A red rectangle shows the part of the page you would see at normal size;
+move it with the stick and press **A** to zoom in on that spot. Press **HK** again to go back to where you were.
+
+| Overview: the red rectangle marks the area | After A: the page at normal size, centred on that area |
+|---|---|
+| ![Overview zoom](screenshots/zoom-overview.png) | ![Zoomed in](screenshots/zoom-in.png) |
 
 ## Install (from Windows)
 
