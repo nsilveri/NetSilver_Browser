@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.log
+
+# local installer files (device IP, backups downloaded from the device)
+ultimo-host.txt
+backup/
