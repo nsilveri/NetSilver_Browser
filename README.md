@@ -8,8 +8,10 @@ It is not an official NetSurf release and is not endorsed by the NetSurf project
 
 ## Screenshots
 
-Joypad-driven menu (dark and light themes) and on-screen keyboard. Captured from a desktop test build;
+The browser with its joypad hints strip, then the menu (dark and light themes) and the on-screen keyboard. Captured from a desktop test build;
 the interface language follows the system.
+
+![NetSilver showing DuckDuckGo](screenshots/browser-duckduckgo.png)
 
 | Menu (dark) | Menu (light) |
 |---|---|
