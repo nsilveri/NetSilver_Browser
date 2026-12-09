@@ -18,12 +18,20 @@ It is not an official NetSurf release and is not endorsed by the NetSurf project
 - **Automatic ROM sorting**: a downloaded file whose extension is recognised (`.gba`, `.nes`, `.sfc`, `.md`,
   `.n64`, `.nds`, `.pce`, ...) is moved straight into the matching folder under `/userdata/roms/` (for example
   `.sfc` into `snes`, `.md` into `megadrive`). Files are never overwritten: a name clash gets a numeric prefix.
-  The extension-to-folder rules are in `/userdata/system/netsilver/data/download_rules.conf`, one `extension=folder`
-  per line (about 50 systems by default), so you can add your own. Turn it off in
-  Settings > "Sort downloads into roms"; other downloads stay in the downloads folder (also configurable).
+  Turn it off in Settings > "Sort downloads into roms"; other downloads stay in the downloads folder (also configurable).
 - **Automatic ZIP extraction**: a downloaded `.zip` is unpacked with `unzip` and every ROM inside is sorted with the
   same rules. If at least one ROM was recognised the zip is deleted; otherwise it is kept and the status bar says so.
   A message in the status bar reports what happened (for example "Zip extracted: 3 files in roms/snes").
+- **Download rules editor** (Settings > "Download rules"), all from the joypad:
+  - the list shows every `extension -> folder` rule (about 50 systems by default);
+  - **A** on a rule edits its folder, **Delete** removes it (press twice to confirm), **+ Add rule** creates a new one
+    with the on-screen keyboard (extension first, then the folder under `/userdata/roms/`);
+  - **Unrecognised formats** lists the extensions of downloads (and of files inside zips) that no rule matched, so
+    nothing is silently left behind: pick one, type the folder, and the rule is created. Files and zips already in the
+    downloads folder are sorted right away. **Delete** on an entry ignores that format for good. Obvious non-ROM files
+    (`.txt`, `.png`, `.pdf`, `.nfo`, ...) are never listed.
+  - the rules live in `/userdata/system/netsilver/data/download_rules.conf` (one `extension=folder` per line),
+    so they can also be edited by hand.
 
 ## Screenshots
 
