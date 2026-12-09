@@ -1,5 +1,7 @@
 # NetSilver Browser
 
+<p align="center"><img src="logo.svg" width="160" alt="NetSilver logo"></p>
+
 A lightweight web browser for [Batocera](https://batocera.org/), controlled entirely with the joypad.
 NetSilver is a modified build of the [NetSurf](https://www.netsurf-browser.org/) 3.11 framebuffer
 frontend (SDL), cross-compiled for aarch64 (tested on a Raspberry Pi 3 A+).
