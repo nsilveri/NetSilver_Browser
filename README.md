@@ -6,6 +6,25 @@ frontend (SDL), cross-compiled for aarch64 (tested on a Raspberry Pi 3 A+).
 
 It is not an official NetSurf release and is not endorsed by the NetSurf project.
 
+## Features
+
+- **Full joypad control**: START opens the menu, a virtual keyboard fills text fields and URLs, SELECT opens a
+  quick actions popup, and a hints strip at the bottom shows what each button does. Every browsing action can
+  be remapped, and the strip can use Xbox, Nintendo or PlayStation button names and colours.
+- **Overview zoom** (HK button) to move around big pages with the stick.
+- **Bookmarks, history and downloads** from the menu, a choice of search engines, a home page setting and a
+  JavaScript on/off switch (off by default, for speed).
+- **Five colour themes**, adjustable bar size, and an interface in Italian, English, Spanish, French or German.
+- **Automatic ROM sorting**: a downloaded file whose extension is recognised (`.gba`, `.nes`, `.sfc`, `.md`,
+  `.n64`, `.nds`, `.pce`, ...) is moved straight into the matching folder under `/userdata/roms/` (for example
+  `.sfc` into `snes`, `.md` into `megadrive`). Files are never overwritten: a name clash gets a numeric prefix.
+  The extension-to-folder rules are in `/userdata/system/netsilver/data/download_rules.conf`, one `extension=folder`
+  per line (about 50 systems by default), so you can add your own. Turn it off in
+  Settings > "Sort downloads into roms"; other downloads stay in the downloads folder (also configurable).
+- **Automatic ZIP extraction**: a downloaded `.zip` is unpacked with `unzip` and every ROM inside is sorted with the
+  same rules. If at least one ROM was recognised the zip is deleted; otherwise it is kept and the status bar says so.
+  A message in the status bar reports what happened (for example "Zip extracted: 3 files in roms/snes").
+
 ## Screenshots
 
 The browser with its joypad hints strip, the menu (dark and light themes) and the on-screen keyboard.
@@ -19,7 +38,7 @@ The interface is available in Italian, English, Spanish, French and German. Capt
 
 ![On-screen keyboard](screenshots/keyboard-dark.png)
 
-The SELECT button opens the quick actions popup (back, forward, reload, stop, home, bookmark...):
+The SELECT button opens the quick actions popup (back, forward, reload, stop, home, add bookmark, set the current page as home):
 
 ![Quick actions popup](screenshots/actions-select.png)
 
