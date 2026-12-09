@@ -5,3 +5,6 @@ __pycache__/
 # local installer files (device IP, backups downloaded from the device)
 ultimo-host.txt
 backup/
+
+# release files built by tools/make-release.sh
+dist/

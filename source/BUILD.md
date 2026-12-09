@@ -39,6 +39,9 @@ the browser's user-agent string.
   and a list of the formats no rule recognised (files from a zip that no rule matched are kept in `downloads/unsorted/`;
   from that list they can get a rule or just be moved once) (`data/download_unknown.tsv`, with
   `data/download_ignore.conf` for the ones the user dismissed);
+- over-the-air updates: Settings > Updates runs `update.sh` (from `tools/`, installed next to `nsfb`), which checks the
+  latest GitHub Release, verifies its SHA-256, installs it keeping the previous version for a rollback, and reports in
+  `update/status`; the browser only shows that status and closes after an update (see `RELEASING.md`);
 - clipboard and text-field tweaks needed by the virtual keyboard.
 
 ### Settings keys (in `settings.conf`)

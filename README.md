@@ -42,6 +42,15 @@ It is not an official NetSurf release and is not endorsed by the NetSurf project
   - the rules live in `/userdata/system/netsilver/data/download_rules.conf` (one `extension=folder` per line),
     so they can also be edited by hand.
 
+- **Over-the-air updates** (Settings > "Updates"): the browser checks the latest
+  [GitHub Release](https://github.com/nsilveri/NetSilver_Browser/releases) of this repository, shows the available
+  version and installs it. The download is verified against the release's SHA-256 checksum before anything is
+  touched, the version being replaced is saved so **Restore previous version** can bring it back, and your data
+  (bookmarks, history, settings, rules, downloads) is never modified. Installing asks for confirmation first, and
+  when it is done the browser asks again before restarting itself. A few seconds after start-up it also checks in
+  the background and, if a newer version exists, shows a popup (Install now / Later / Skip this version); this
+  check can be switched off in Updates > "Check at startup". The device needs internet access.
+
 ## Screenshots
 
 The browser with its joypad hints strip, the menu (dark and light themes) and the on-screen keyboard.
@@ -82,6 +91,7 @@ Requires Windows 10/11 with the OpenSSH client. More details in [LEGGIMI.txt](LE
 |---|---|
 | `Install-NetSilver.bat`, `install-netsilver.ps1` | Windows installer (over SSH) |
 | `netsilver-batocera.tgz` | Ready-to-install package: `nsfb` binary, libraries, resources, launchers |
+| `tools/` | `update.sh` (the on-device updater) and `make-release.sh` (prepares a release, see [RELEASING.md](RELEASING.md)) |
 | `source/` | Patch against `netsurf-all-3.11`, build script and [build notes](source/BUILD.md) |
 | `logo.svg` | NetSilver logo |
 

@@ -114,7 +114,7 @@ switch ($choice) {
         Write-Host "  2) As a port, in the Ports menu"
         $mode = Read-Host "Choice [1]"
         $asPort = ($mode -eq "2")
-        $common = "chmod +x /userdata/system/netsilver/nsfb && " +
+        $common = "chmod +x /userdata/system/netsilver/nsfb /userdata/system/netsilver/update.sh && " +
                   "mkdir -p /userdata/system/netsilver/.netsurf /userdata/system/netsilver/data /userdata/system/netsilver/downloads && " +
                   "{ [ -f /userdata/system/netsilver/.netsurf/Choices ] || cp /userdata/system/netsilver/defaults/Choices /userdata/system/netsilver/.netsurf/Choices; } && " +
                   "{ LD_LIBRARY_PATH=/userdata/system/netsilver ldd /userdata/system/netsilver/nsfb | grep 'not found'; true; } && "
