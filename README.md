@@ -74,6 +74,16 @@ The download rules editor: the rules, the formats nothing recognised yet, and th
 |---|---|---|
 | ![Download rules](screenshots/download-rules.png) | ![Unrecognised formats](screenshots/unknown-formats.png) | ![Folder picker](screenshots/folder-picker.png) |
 
+Over-the-air updates: the popup shown at start-up when a newer version exists, the Updates page, the confirmation before installing, and the one before restarting:
+
+| New version popup | Updates page |
+|---|---|
+| ![New version available](screenshots/update-available.png) | ![Updates page](screenshots/update-menu.png) |
+
+| Confirm install | Confirm restart |
+|---|---|
+| ![Install confirmation](screenshots/update-confirm.png) | ![Restart confirmation](screenshots/update-restart.png) |
+
 
 ## Install (from Windows)
 
