@@ -10,21 +10,17 @@ It is not an official NetSurf release and is not endorsed by the NetSurf project
 
 1. Clone or download this repository.
 2. Make sure Batocera is on and reachable on your network (SSH password: `linux` by default).
-3. Double-click `Installa-NetSilver.bat` and follow the menu: install/update, uninstall, test the
+3. Double-click `Install-NetSilver.bat` and follow the menu: install/update, uninstall, test the
    connection, back up or restore your data.
 4. Choose whether NetSilver appears as a system on the main screen or in the Ports menu.
 
 Requires Windows 10/11 with the OpenSSH client. More details in [LEGGIMI.txt](LEGGIMI.txt).
 
-If you used this browser when it was still called NetSurf, just run the installer: the old
-`/userdata/system/netsurf` folder (history, bookmarks, settings, downloads) is moved to
-`/userdata/system/netsilver` and the old launchers are removed.
-
 ## Repository layout
 
 | Path | Content |
 |---|---|
-| `Installa-NetSilver.bat`, `installa-netsilver.ps1` | Windows installer (over SSH) |
+| `Install-NetSilver.bat`, `install-netsilver.ps1` | Windows installer (over SSH) |
 | `netsilver-batocera.tgz` | Ready-to-install package: `nsfb` binary, libraries, resources, launchers |
 | `source/` | Patch against `netsurf-all-3.11`, build script and [build notes](source/BUILD.md) |
 | `logo.svg` | NetSilver logo |

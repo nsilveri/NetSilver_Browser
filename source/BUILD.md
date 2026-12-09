@@ -8,8 +8,7 @@ and the `about:` pages remain credited to NetSurf.
 
 Names kept from upstream on purpose: the `nsfb` binary, the hidden `.netsurf/` configuration
 folder inside the data directory, the `NETSURFRES` / `NETSURF_DOWNLOAD_DIR` environment variables and
-the browser's user-agent string. Before the rename the program lived in `/userdata/system/netsurf`;
-the installer moves that folder to `/userdata/system/netsilver` and removes the old launchers.
+the browser's user-agent string.
 
 ## Upstream
 

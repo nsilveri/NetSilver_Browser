@@ -40,12 +40,6 @@ Write-Host "You will be asked for the password of $target (on Batocera, default:
 
 $restartES = "{ batocera-es-swissknife --restart >/dev/null 2>&1 || /etc/init.d/S31emulationstation restart >/dev/null 2>&1; true; }"
 $cfgES = "/userdata/system/configs/emulationstation/es_systems_netsilver.cfg"
-# NetSilver was called NetSurf before: its folder, launchers and EmulationStation entry get migrated / removed.
-$oldDir = "/userdata/system/netsurf"
-$oldCfg = "/userdata/system/configs/emulationstation/es_systems_netsurf.cfg"
-$oldClean = "rm -rf /userdata/roms/netsurf /userdata/roms/ports/NetSurf.sh $oldCfg"
-# the old data folder becomes the new one (history, bookmarks, settings, downloads come along)
-$migrate = "{ if [ -d $oldDir ] && [ ! -e /userdata/system/netsilver ]; then mv $oldDir /userdata/system/netsilver && echo 'Data migrated from the old NetSurf folder'; elif [ -d $oldDir ]; then echo 'NOTE: both $oldDir and the new folder exist; the old one was left untouched'; fi; }"
 
 function Run-Remote($remoto, $stdin, $stdout) {
     $sshArgs = $sshOpt + @($target, "`"$remoto`"")
@@ -59,7 +53,7 @@ function Run-Remote($remoto, $stdin, $stdout) {
 switch ($choice) {
     "3" {
         Title "Connection test"
-        $c = Run-Remote "echo Connected to `$(hostname); uname -m; ls -d /userdata/system/netsilver 2>/dev/null && echo 'NetSilver: installed' || echo 'NetSilver: not installed'; [ -d $oldDir ] && echo 'Old NetSurf folder found: it will be migrated on the next install'; if [ -x /userdata/roms/netsilver/NetSilver.sh ] && [ -f $cfgES ]; then echo 'Entry: system on the main screen'; elif [ -x /userdata/roms/ports/NetSilver.sh ]; then echo 'Entry: Ports menu'; else echo 'Entry: missing'; fi" $null
+        $c = Run-Remote "echo Connected to `$(hostname); uname -m; ls -d /userdata/system/netsilver 2>/dev/null && echo 'NetSilver: installed' || echo 'NetSilver: not installed'; if [ -x /userdata/roms/netsilver/NetSilver.sh ] && [ -f $cfgES ]; then echo 'Entry: system on the main screen'; elif [ -x /userdata/roms/ports/NetSilver.sh ]; then echo 'Entry: Ports menu'; else echo 'Entry: missing'; fi" $null
         if ($c -ne 0) { Write-Host "Connection failed (code $c)." -ForegroundColor Red }
     }
     "4" {
@@ -70,7 +64,7 @@ switch ($choice) {
         $file = Join-Path $dir ("netsilver-backup-" + (Get-Date -Format "yyyyMMdd-HHmmss") + ".tgz")
         $items = "data .netsurf"
         if ($dl -match "^[yYsS]") { $items += " downloads" }
-        $c = Run-Remote "cd /userdata/system/netsilver 2>/dev/null || cd $oldDir && tar czf - $items 2>/dev/null" $null $file
+        $c = Run-Remote "cd /userdata/system/netsilver && tar czf - $items 2>/dev/null" $null $file
         if ($c -ne 0 -or (Get-Item $file).Length -lt 100) {
             Remove-Item $file -ErrorAction SilentlyContinue
             Write-Host "Backup failed (code $c)." -ForegroundColor Red
@@ -81,7 +75,7 @@ switch ($choice) {
     "5" {
         Title "Restore backup"
         $dir = Join-Path $here "backup"
-        $list = @(Get-ChildItem -Path $dir -Filter "*-backup-*.tgz" -ErrorAction SilentlyContinue | Where-Object { $_.Name -match "^(netsilver|netsurf)-backup-" } | Sort-Object Name -Descending)
+        $list = @(Get-ChildItem -Path $dir -Filter "netsilver-backup-*.tgz" -ErrorAction SilentlyContinue | Sort-Object Name -Descending)
         if ($list.Count -eq 0) {
             Write-Host "No backup found in the 'backup' folder." -ForegroundColor Red
         } else {
@@ -103,11 +97,11 @@ switch ($choice) {
     "2" {
         Title "Uninstall"
         $k = Read-Host "Also delete history, bookmarks, settings and downloads? (y/N)"
-        $cmd = "pkill nsfb; rm -f /userdata/roms/ports/NetSilver.sh $cfgES; rm -rf /userdata/roms/netsilver; $oldClean"
+        $cmd = "pkill nsfb; rm -f /userdata/roms/ports/NetSilver.sh $cfgES; rm -rf /userdata/roms/netsilver"
         if ($k -match "^[yYsS]") {
-            $cmd += "; rm -rf /userdata/system/netsilver $oldDir"
+            $cmd += "; rm -rf /userdata/system/netsilver"
         } else {
-            $cmd += "; { cd /userdata/system/netsilver 2>/dev/null && rm -rf nsfb libSDL-1.2.so* res defaults; true; }; { cd $oldDir 2>/dev/null && rm -rf nsfb libSDL-1.2.so* res defaults; true; }"
+            $cmd += "; { cd /userdata/system/netsilver 2>/dev/null && rm -rf nsfb libSDL-1.2.so* res defaults; true; }"
         }
         $cmd += "; $restartES; echo Done"
         $c = Run-Remote $cmd $null
@@ -127,13 +121,13 @@ switch ($choice) {
         if ($asPort) {
             # Extract the package, keep only the Ports launcher and drop the system files.
             # EmulationStation restarts only if a system was installed before (it has to forget it).
-            $cmd = "pkill nsfb; mkdir -p /userdata/system /userdata/roms/ports && { { [ -f $cfgES ] || [ -f $oldCfg ]; } && touch /tmp/netsilver-restart; true; } && $migrate && " +
-                   "tar xzf - -C /userdata && rm -rf /userdata/roms/netsilver $cfgES && $oldClean && " +
+            $cmd = "pkill nsfb; mkdir -p /userdata/system /userdata/roms/ports && { [ -f $cfgES ] && touch /tmp/netsilver-restart; true; } && " +
+                   "tar xzf - -C /userdata && rm -rf /userdata/roms/netsilver $cfgES && " +
                    "chmod +x /userdata/roms/ports/NetSilver.sh && " + $common +
                    "{ [ -f /tmp/netsilver-restart ] && rm -f /tmp/netsilver-restart && $restartES; true; } && " +
                    "{ curl -s http://localhost:1234/reloadgames >/dev/null 2>&1; true; } && echo Installed"
         } else {
-            $cmd = "pkill nsfb; mkdir -p /userdata/system && $migrate && tar xzf - -C /userdata && rm -f /userdata/roms/ports/NetSilver.sh && $oldClean && " +
+            $cmd = "pkill nsfb; mkdir -p /userdata/system && tar xzf - -C /userdata && rm -f /userdata/roms/ports/NetSilver.sh && " +
                    "chmod +x /userdata/roms/netsilver/NetSilver.sh && " + $common +
                    "$restartES && echo Installed"
         }

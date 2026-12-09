@@ -7,7 +7,7 @@ What you need
 - The Batocera SSH password (default: linux).
 
 How to use it
-1. Double-click Installa-NetSilver.bat
+1. Double-click Install-NetSilver.bat
 2. Enter the device's IP address (or "batocera"), then choose:
    1) Install / update   2) Uninstall   3) Test the connection
    4) Back up data to the PC   5) Restore a backup
@@ -25,12 +25,6 @@ What gets copied to the device
 - /userdata/roms/netsilver/NetSilver.sh + /userdata/system/configs/emulationstation/es_systems_netsilver.cfg
   (system on the main screen), or /userdata/roms/ports/NetSilver.sh (Ports menu)
 Your data lives in /userdata/system/netsilver/data and /userdata/system/netsilver/downloads.
-
-Coming from NetSurf
-If you installed this browser when it was still called NetSurf, just run the installer: the old
-folder (/userdata/system/netsurf) is moved to /userdata/system/netsilver with all your history,
-bookmarks, settings and downloads, and the old launchers / menu entry are removed.
-Old backups (netsurf-backup-*.tgz) can still be restored.
 
 Backup
 Option 4 saves history, bookmarks, settings and download rules (and, if you want, the
