@@ -24,12 +24,14 @@ It is not an official NetSurf release and is not endorsed by the NetSurf project
   A message in the status bar reports what happened (for example "Zip extracted: 3 files in roms/snes").
 - **Download rules editor** (Settings > "Download rules"), all from the joypad:
   - the list shows every `extension -> folder` rule (about 50 systems by default);
-  - **A** on a rule edits its folder, **Delete** removes it (press twice to confirm), **+ Add rule** creates a new one
-    with the on-screen keyboard (extension first, then the folder under `/userdata/roms/`);
+  - **A** on a rule changes its folder, **Delete** removes it (press twice to confirm), **+ Add rule** creates a new
+    one (you type the extension with the on-screen keyboard, then pick the folder);
+  - picking a folder shows the folders that already exist under `/userdata/roms/`, with the rule's current one
+    preselected, plus **+ New folder** to type a new name (the folder is created when the first file is moved in);
   - **Unrecognised formats** lists the extensions of downloads (and of files inside zips) that no rule matched, so
-    nothing is silently left behind: pick one, type the folder, and the rule is created. Files and zips already in the
-    downloads folder are sorted right away. **Delete** on an entry ignores that format for good. Obvious non-ROM files
-    (`.txt`, `.png`, `.pdf`, `.nfo`, ...) are never listed.
+    nothing is silently left behind: pick one, choose or create its folder, and the rule is created. Files and zips
+    already in the downloads folder are sorted right away. **Delete** on an entry ignores that format for good.
+    Obvious non-ROM files (`.txt`, `.png`, `.pdf`, `.nfo`, ...) are never listed;
   - the rules live in `/userdata/system/netsilver/data/download_rules.conf` (one `extension=folder` per line),
     so they can also be edited by hand.
 
@@ -49,6 +51,13 @@ The interface is available in Italian, English, Spanish, French and German. Capt
 The SELECT button opens the quick actions popup (back, forward, reload, stop, home, add bookmark, set the current page as home):
 
 ![Quick actions popup](screenshots/actions-select.png)
+
+The download rules editor: the rules, the formats nothing recognised yet, and the folder picker:
+
+| Download rules | Unrecognised formats | Folder picker |
+|---|---|---|
+| ![Download rules](screenshots/download-rules.png) | ![Unrecognised formats](screenshots/unknown-formats.png) | ![Folder picker](screenshots/folder-picker.png) |
+
 
 ## Install (from Windows)
 
