@@ -8,8 +8,8 @@ It is not an official NetSurf release and is not endorsed by the NetSurf project
 
 ## Screenshots
 
-The browser with its joypad hints strip, then the menu (dark and light themes) and the on-screen keyboard. Captured from a desktop test build;
-the interface language follows the system.
+The browser with its joypad hints strip, the menu (dark and light themes) and the on-screen keyboard.
+The interface is available in Italian, English, Spanish, French and German. Captured from a desktop test build.
 
 ![NetSilver showing DuckDuckGo](screenshots/browser-duckduckgo.png)
 
