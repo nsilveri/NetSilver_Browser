@@ -15,7 +15,7 @@
   </defs>
   <circle cx="256" cy="256" r="244" fill="url(#ring)"/>
   <circle cx="256" cy="256" r="214" fill="#1b1e26"/>
-  <g fill="none" stroke="#3a4050" stroke-width="3">
+  <g fill="none" stroke="#6a7387" stroke-width="9">
     <ellipse cx="256" cy="256" rx="214" ry="86"/>
     <ellipse cx="256" cy="256" rx="86" ry="214"/>
     <line x1="42" y1="256" x2="470" y2="256"/>
