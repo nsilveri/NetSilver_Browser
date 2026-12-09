@@ -6,6 +6,17 @@ frontend (SDL), cross-compiled for aarch64 (tested on a Raspberry Pi 3 A+).
 
 It is not an official NetSurf release and is not endorsed by the NetSurf project.
 
+## Screenshots
+
+Joypad-driven menu (dark and light themes) and on-screen keyboard. Captured from a desktop test build;
+the interface language follows the system.
+
+| Menu (dark) | Menu (light) |
+|---|---|
+| ![Menu, dark theme](screenshots/menu-dark.png) | ![Menu, light theme](screenshots/menu-light.png) |
+
+![On-screen keyboard](screenshots/keyboard-dark.png)
+
 ## Install (from Windows)
 
 1. Clone or download this repository.
