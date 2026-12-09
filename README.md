@@ -26,8 +26,11 @@ It is not an official NetSurf release and is not endorsed by the NetSurf project
   - the list shows every `extension -> folder` rule (about 50 systems by default);
   - **A** on a rule changes its folder, **Delete** removes it (press twice to confirm), **+ Add rule** creates a new
     one (you type the extension with the on-screen keyboard, then pick the folder);
-  - picking a folder shows the folders that already exist under `/userdata/roms/`, with the rule's current one
-    preselected, plus **+ New folder** to type a new name (the folder is created when the first file is moved in);
+  - the folder picker browses the roms directory (`/userdata/roms/`): **A** chooses the highlighted folder, **X** (or
+    the stick to the right) opens it to look inside, **B** (or the stick to the left) goes one level up, **Use this
+    folder** confirms the one you are in, and **+ New folder** types a new name inside the current folder (a name
+    like `psx/hacks` creates both levels). Rules can therefore point to sub-folders such as `psx/hacks`; the picker
+    never leaves the roms directory, and when you edit a rule it opens on the rule's current folder;
   - **Unrecognised formats** lists the extensions of downloads (and of files inside zips) that no rule matched, so
     nothing is silently left behind. For each one: **A** creates a rule (you pick or create the folder, and files
     already downloaded are sorted right away), **X** only moves the files that are there now into a folder you choose,

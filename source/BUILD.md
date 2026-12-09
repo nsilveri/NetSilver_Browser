@@ -35,7 +35,7 @@ the browser's user-agent string.
   time with `-DNSFB_DATA_DIR=\"...\"` (used for a local preview build);
 - download handling: finished downloads are sorted into `/userdata/roms/<system>/` by extension (rules in
   `data/download_rules.conf`), zips are extracted with `unzip` first, and the joypad menu has a rules editor
-  (Settings > Download rules) with a folder picker (the existing folders under the roms directory, or a new one)
+  (Settings > Download rules) with a folder picker (browse the roms directory and its sub-folders, or create a new one)
   and a list of the formats no rule recognised (files from a zip that no rule matched are kept in `downloads/unsorted/`;
   from that list they can get a rule or just be moved once) (`data/download_unknown.tsv`, with
   `data/download_ignore.conf` for the ones the user dismissed);
