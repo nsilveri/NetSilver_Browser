@@ -37,7 +37,7 @@ folder provides the corresponding source changes.
 | `hints` | `1` (default), `0` | show or hide the hints strip |
 | `pad_layout` | `xbox` (default), `nintendo`, `playstation` | letters and colours of the face buttons in the strip |
 | (menu) Impostazioni > Pulsanti | | the same `pad_*` and `pad_layout` keys, editable from the gamepad menu (conflicts swap the two actions) |
-| `pad_click`, `pad_rclick`, `pad_back`, `pad_forward`, `pad_pagedown`, `pad_pageup`, `pad_keyboard`, `pad_menu`, `pad_quick`, `pad_bookmark`, `pad_zoom`, `pad_scrollup`, `pad_scrolldown`, `pad_slow` | `south east north west l1 r1 l2 r2 select start mode l3 r3` or `none` | button of each browsing action (`pad_quick` = popup with back, forward, reload, stop, home; default `select`; `pad_rclick` defaults to none); the menu action can never be lost |
+| `pad_click`, `pad_rclick`, `pad_back`, `pad_forward`, `pad_pagedown`, `pad_pageup`, `pad_keyboard`, `pad_menu`, `pad_quick`, `pad_bookmark`, `pad_zoom`, `pad_scrollup`, `pad_scrolldown`, `pad_slow` | `south east north west l1 r1 l2 r2 select start mode l3 r3` or `none` | button of each browsing action (`pad_quick` = popup with back, forward, reload, stop, home, add bookmark, set current page as home; default `select`; `pad_rclick` defaults to none); the menu action can never be lost |
 | `bar_theme` | `0`-`4` | colour theme of bars, icons, scrollbars, the menu and the on-screen keyboard |
 | `bar_scale` | `1`-`3` | size of the bars (applied at start) |
 | `bar_icons` | `modern` (default), `classic` | vector icons or the original NetSurf bitmaps |
