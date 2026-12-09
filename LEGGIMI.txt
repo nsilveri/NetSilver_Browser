@@ -1,0 +1,29 @@
+NetSurf per Batocera - installer da Windows
+===========================================
+
+Cosa serve
+- Windows 10/11 con il "Client OpenSSH" (di solito e' gia' attivo).
+- Batocera acceso e collegato alla stessa rete del PC.
+- La password SSH di Batocera (di default: linux).
+
+Come si usa
+1. Doppio clic su Installa-NetSurf.bat
+2. Scrivi l'indirizzo IP del dispositivo (o "batocera"), poi scegli:
+   1) Installa / aggiorna   2) Disinstalla   3) Prova la connessione
+   4) Backup dei dati sul PC   5) Ripristina un backup
+3. Inserisci la password quando richiesta (una sola volta).
+4. Su Batocera: menu Ports -> NetSurf.
+
+Aggiornare
+Rilancia l'installer con "1": sostituisce solo il programma e le risorse.
+Cronologia, preferiti, impostazioni, regole dei download e file scaricati NON vengono toccati.
+
+Cosa viene copiato sul dispositivo
+- /userdata/system/netsurf/   programma (nsfb), librerie, risorse
+- /userdata/roms/ports/NetSurf.sh   lancio dal menu Ports
+I tuoi dati stanno in /userdata/system/netsurf/data e /userdata/system/netsurf/downloads.
+
+Backup
+La voce 4 salva cronologia, preferiti, impostazioni e regole dei download (e, se vuoi, anche la
+cartella download) in un file nella cartella 'backup' accanto allo script.
+La voce 5 lo rimette sul dispositivo (sostituisce i dati attuali).
