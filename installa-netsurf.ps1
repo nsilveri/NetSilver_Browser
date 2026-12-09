@@ -1,5 +1,6 @@
 # NetSurf installer for Batocera (over SSH)
 # Copies the browser to the device without touching history, bookmarks, settings and downloads.
+# It can appear as a system on the main screen or as an entry in the Ports menu.
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $pkg  = Join-Path $here "netsurf-batocera.tgz"
@@ -36,6 +37,9 @@ $sshOpt = @("-o", "StrictHostKeyChecking=accept-new", "-o", "ConnectTimeout=10")
 Write-Host ""
 Write-Host "You will be asked for the password of $target (on Batocera, default: linux)." -ForegroundColor Yellow
 
+$restartES = "{ batocera-es-swissknife --restart >/dev/null 2>&1 || /etc/init.d/S31emulationstation restart >/dev/null 2>&1; true; }"
+$cfgES = "/userdata/system/configs/emulationstation/es_systems_netsurf.cfg"
+
 function Run-Remote($remoto, $stdin, $stdout) {
     $sshArgs = $sshOpt + @($target, "`"$remoto`"")
     $p = @{ FilePath = "ssh"; ArgumentList = $sshArgs; NoNewWindow = $true; Wait = $true; PassThru = $true }
@@ -48,7 +52,7 @@ function Run-Remote($remoto, $stdin, $stdout) {
 switch ($choice) {
     "3" {
         Title "Connection test"
-        $c = Run-Remote "echo Connected to `$(hostname); uname -m; ls -d /userdata/system/netsurf 2>/dev/null && echo 'NetSurf: installed' || echo 'NetSurf: not installed'" $null
+        $c = Run-Remote "echo Connected to `$(hostname); uname -m; ls -d /userdata/system/netsurf 2>/dev/null && echo 'NetSurf: installed' || echo 'NetSurf: not installed'; if [ -x /userdata/roms/netsurf/NetSurf.sh ] && [ -f $cfgES ]; then echo 'Entry: system on the main screen'; elif [ -x /userdata/roms/ports/NetSurf.sh ]; then echo 'Entry: Ports menu'; else echo 'Entry: missing'; fi" $null
         if ($c -ne 0) { Write-Host "Connection failed (code $c)." -ForegroundColor Red }
     }
     "4" {
@@ -92,31 +96,50 @@ switch ($choice) {
     "2" {
         Title "Uninstall"
         $k = Read-Host "Also delete history, bookmarks, settings and downloads? (y/N)"
-        $cmd = "pkill nsfb; rm -f /userdata/roms/ports/NetSurf.sh"
+        $cmd = "pkill nsfb; rm -f /userdata/roms/ports/NetSurf.sh $cfgES; rm -rf /userdata/roms/netsurf"
         if ($k -match "^[yYsS]") {
             $cmd += "; rm -rf /userdata/system/netsurf"
         } else {
             $cmd += "; cd /userdata/system/netsurf 2>/dev/null && rm -rf nsfb libSDL-1.2.so* res defaults"
         }
-        $cmd += "; curl -s http://localhost:1234/reloadgames >/dev/null 2>&1; echo Done"
+        $cmd += "; $restartES; echo Done"
         $c = Run-Remote $cmd $null
         if ($c -ne 0) { Write-Host "Error (code $c)." -ForegroundColor Red } else { Write-Host "NetSurf removed." -ForegroundColor Green }
     }
     default {
         Title "Installation"
-        $cmd = "pkill nsfb; mkdir -p /userdata/system /userdata/roms/ports && tar xzf - -C /userdata && " +
-               "chmod +x /userdata/roms/ports/NetSurf.sh /userdata/system/netsurf/nsfb && " +
-               "mkdir -p /userdata/system/netsurf/.netsurf /userdata/system/netsurf/data /userdata/system/netsurf/downloads && " +
-               "{ [ -f /userdata/system/netsurf/.netsurf/Choices ] || cp /userdata/system/netsurf/defaults/Choices /userdata/system/netsurf/.netsurf/Choices; } && " +
-               "{ LD_LIBRARY_PATH=/userdata/system/netsurf ldd /userdata/system/netsurf/nsfb | grep 'not found'; true; } && " +
-               "{ curl -s http://localhost:1234/reloadgames >/dev/null 2>&1; true; } && echo Installed"
+        Write-Host "Where should NetSurf appear on Batocera?"
+        Write-Host "  1) As a system on the main screen (default)"
+        Write-Host "  2) As a port, in the Ports menu"
+        $mode = Read-Host "Choice [1]"
+        $asPort = ($mode -eq "2")
+        $common = "chmod +x /userdata/system/netsurf/nsfb && " +
+                  "mkdir -p /userdata/system/netsurf/.netsurf /userdata/system/netsurf/data /userdata/system/netsurf/downloads && " +
+                  "{ [ -f /userdata/system/netsurf/.netsurf/Choices ] || cp /userdata/system/netsurf/defaults/Choices /userdata/system/netsurf/.netsurf/Choices; } && " +
+                  "{ LD_LIBRARY_PATH=/userdata/system/netsurf ldd /userdata/system/netsurf/nsfb | grep 'not found'; true; } && "
+        if ($asPort) {
+            # Extract the package, keep only the Ports launcher and drop the system files.
+            # EmulationStation restarts only if a system was installed before (it has to forget it).
+            $cmd = "pkill nsfb; mkdir -p /userdata/system /userdata/roms/ports && { [ -f $cfgES ] && touch /tmp/netsurf-restart; true; } && " +
+                   "tar xzf - -C /userdata && rm -rf /userdata/roms/netsurf $cfgES && " +
+                   "chmod +x /userdata/roms/ports/NetSurf.sh && " + $common +
+                   "{ [ -f /tmp/netsurf-restart ] && rm -f /tmp/netsurf-restart && $restartES; true; } && " +
+                   "{ curl -s http://localhost:1234/reloadgames >/dev/null 2>&1; true; } && echo Installed"
+        } else {
+            $cmd = "pkill nsfb; mkdir -p /userdata/system && tar xzf - -C /userdata && rm -f /userdata/roms/ports/NetSurf.sh && " +
+                   "chmod +x /userdata/roms/netsurf/NetSurf.sh && " + $common +
+                   "$restartES && echo Installed"
+        }
         $c = Run-Remote $cmd $pkg
         if ($c -ne 0) {
             Write-Host "Installation failed (code $c)." -ForegroundColor Red
-        } else {
+        } elseif ($asPort) {
             Write-Host ""
             Write-Host "Done. On Batocera: open the Ports menu and launch NetSurf." -ForegroundColor Green
             Write-Host "If it doesn't show up, update the game lists (Start > Game Settings > Update Gamelists)."
+        } else {
+            Write-Host ""
+            Write-Host "Done. EmulationStation is restarting: NetSurf will appear on the main screen." -ForegroundColor Green
         }
     }
 }

@@ -12,15 +12,18 @@ How to use it
    1) Install / update   2) Uninstall   3) Test the connection
    4) Back up data to the PC   5) Restore a backup
 3. Enter the password when asked (only once).
-4. On Batocera: Ports menu -> NetSurf.
+4. Choose where NetSurf appears: as a system on the main screen (default) or in the Ports menu.
+5. On Batocera: open NetSurf from the main screen (or Ports menu -> NetSurf).
 
 Updating
 Run the installer again and choose "1": it replaces only the program and its resources.
+Installing again with the other choice (system / port) switches the entry.
 History, bookmarks, settings, download rules and downloaded files are NOT touched.
 
 What gets copied to the device
 - /userdata/system/netsurf/   program (nsfb), libraries, resources
-- /userdata/roms/ports/NetSurf.sh   launcher for the Ports menu
+- /userdata/roms/netsurf/NetSurf.sh + /userdata/system/configs/emulationstation/es_systems_netsurf.cfg
+  (system on the main screen), or /userdata/roms/ports/NetSurf.sh (Ports menu)
 Your data lives in /userdata/system/netsurf/data and /userdata/system/netsurf/downloads.
 
 Backup
