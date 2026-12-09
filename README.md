@@ -29,9 +29,13 @@ It is not an official NetSurf release and is not endorsed by the NetSurf project
   - picking a folder shows the folders that already exist under `/userdata/roms/`, with the rule's current one
     preselected, plus **+ New folder** to type a new name (the folder is created when the first file is moved in);
   - **Unrecognised formats** lists the extensions of downloads (and of files inside zips) that no rule matched, so
-    nothing is silently left behind: pick one, choose or create its folder, and the rule is created. Files and zips
-    already in the downloads folder are sorted right away. **Delete** on an entry ignores that format for good.
-    Obvious non-ROM files (`.txt`, `.png`, `.pdf`, `.nfo`, ...) are never listed;
+    nothing is silently left behind. For each one: **A** creates a rule (you pick or create the folder, and files
+    already downloaded are sorted right away), **X** only moves the files that are there now into a folder you choose,
+    without creating a rule, and **Y** ignores that format for good. Obvious non-ROM files (`.txt`, `.png`, `.pdf`,
+    `.nfo`, ...) are never listed;
+  - nothing is thrown away: when a zip holds some recognised ROMs and some files no rule matches, the ROMs are sorted
+    and the other files that could be ROMs are kept in `downloads/unsorted/` until you choose their folder from that
+    list (the zip is deleted as usual, but nothing that could be a ROM is lost);
   - the rules live in `/userdata/system/netsilver/data/download_rules.conf` (one `extension=folder` per line),
     so they can also be edited by hand.
 
