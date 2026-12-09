@@ -1,7 +1,7 @@
 # NetSilver installer for Batocera (over SSH)
 # NetSilver is a modified build of NetSurf 3.11 (GPLv2), see the 'source' folder.
 # Copies the browser to the device without touching history, bookmarks, settings and downloads.
-# It can appear as a system on the main screen or as an entry in the Ports menu.
+# It is installed as an entry in the Ports menu (the standalone system mode does not start yet).
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $pkg  = Join-Path $here "netsilver-batocera.tgz"
@@ -109,11 +109,7 @@ switch ($choice) {
     }
     default {
         Title "Installation"
-        Write-Host "Where should NetSilver appear on Batocera?"
-        Write-Host "  1) As a system on the main screen (default)"
-        Write-Host "  2) As a port, in the Ports menu"
-        $mode = Read-Host "Choice [1]"
-        $asPort = ($mode -eq "2")
+        $asPort = $true
         $common = "chmod +x /userdata/system/netsilver/nsfb /userdata/system/netsilver/update.sh && " +
                   "mkdir -p /userdata/system/netsilver/.netsurf /userdata/system/netsilver/data /userdata/system/netsilver/downloads && " +
                   "{ [ -f /userdata/system/netsilver/.netsurf/Choices ] || cp /userdata/system/netsilver/defaults/Choices /userdata/system/netsilver/.netsurf/Choices; } && " +

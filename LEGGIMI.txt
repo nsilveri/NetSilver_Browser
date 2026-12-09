@@ -12,8 +12,8 @@ How to use it
    1) Install / update   2) Uninstall   3) Test the connection
    4) Back up data to the PC   5) Restore a backup
 3. Enter the password when asked (only once).
-4. Choose where NetSilver appears: as a system on the main screen (default) or in the Ports menu.
-5. On Batocera: open NetSilver from the main screen (or Ports menu -> NetSilver).
+4. NetSilver is installed in the Ports menu (the system mode doesn't start yet, so it is disabled for now).
+5. On Batocera: open Ports menu -> NetSilver.
 
 Updating
 Run the installer again and choose "1": it replaces only the program and its resources.

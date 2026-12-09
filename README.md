@@ -58,6 +58,10 @@ It is not an official NetSurf release and is not endorsed by the NetSurf project
 The browser with its joypad hints strip, the menu (dark and light themes) and the on-screen keyboard.
 The interface is available in Italian, English, Spanish, French and German. Captured from a desktop test build.
 
+<p align="center"><img src="screenshots/device-photo.jpg" width="420" alt="NetSilver running on a Raspberry Pi 3 A+ handheld"></p>
+
+NetSilver running on a real handheld (Raspberry Pi 3 A+ with Batocera).
+
 ![NetSilver showing DuckDuckGo](screenshots/browser-duckduckgo.png)
 
 | Menu (dark) | Menu (light) |
@@ -107,7 +111,7 @@ move it with the stick and press **A** to zoom in on that spot. Press **HK** aga
 2. Make sure Batocera is on and reachable on your network (SSH password: `linux` by default).
 3. Double-click `Install-NetSilver.bat` and follow the menu: install/update, uninstall, test the
    connection, back up or restore your data.
-4. Choose whether NetSilver appears as a system on the main screen or in the Ports menu.
+4. NetSilver is installed in the Ports menu (the standalone system mode doesn't start yet, so it is disabled for now).
 
 Requires Windows 10/11 with the OpenSSH client. More details in [LEGGIMI.txt](LEGGIMI.txt).
 
