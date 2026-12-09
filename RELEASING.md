@@ -1,22 +1,23 @@
 # Publishing a release
 
-NetSilver updates itself from GitHub Releases (Settings > Updates). The browser asks for these three files of the
-**latest** release:
+NetSilver updates itself from GitHub Releases (Settings > Updates). The browser asks for these files of the
+**latest** release (the changelog is optional):
 
 | File | What it is |
 |---|---|
 | `netsilver-batocera.tgz` | the package: program, libraries, resources, launchers, `version` and `update.sh` |
 | `netsilver-batocera.tgz.sha256` | its SHA-256 (the browser refuses a package that does not match) |
 | `version.txt` | the version number, for example `1.0.1` |
+| `changelog.txt` | what is new, one line per change (6 at most), shown in the update popup; written by `make-release.sh` from the matching section of `CHANGELOG.md` |
 
 ## Steps
 
 1. Rebuild `nsfb` if the code changed (`source/build-netsilver.sh`) and refresh the package
    `netsilver-batocera.tgz` in the repository root.
-2. Run `bash tools/make-release.sh 1.0.1`. It stamps the package with the version and `update.sh`, writes the three
-   files into `dist/` and refreshes the package in the repository root, so a fresh install gets the same version.
+2. Add a `## 1.0.1` section with a few short lines to `CHANGELOG.md`, then run `bash tools/make-release.sh 1.0.1`. It stamps the package with the version and `update.sh`, writes the files
+   into `dist/` and refreshes the package in the repository root, so a fresh install gets the same version.
 3. Commit and push.
-4. On GitHub: **Releases > Draft a new release**, tag `v1.0.1` (same number as `version.txt`), attach the three
+4. On GitHub: **Releases > Draft a new release**, tag `v1.0.1` (same number as `version.txt`), attach the
    files from `dist/`, publish. Do not mark it as a pre-release: only the latest full release is used.
 
 Devices compare `version.txt` with their installed version (numbers like `1.2.3`, compared part by part) and offer the

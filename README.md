@@ -48,7 +48,7 @@ It is not an official NetSurf release and is not endorsed by the NetSurf project
   touched, the version being replaced is saved so **Restore previous version** can bring it back, and your data
   (bookmarks, history, settings, rules, downloads) is never modified. Installing asks for confirmation first, and
   when it is done the browser asks again before restarting itself. A few seconds after start-up it also checks in
-  the background and, if a newer version exists, shows a popup (Install now / Later / Skip this version); this
+  the background and, if a newer version exists, shows a popup with what is new (Install now / Later / Skip this version); this
   check can be switched off in Updates > "Check at startup". The device needs internet access.
 
 ## Screenshots

@@ -79,7 +79,12 @@ do_check() {
 	fetch version.txt "$UP/version.txt" 30 || fail "Cannot reach the update server"
 	REMOTE=$(tr -d ' \r\n' < "$UP/version.txt")
 	case $REMOTE in ''|*[!0-9.v]*) fail "Invalid version on the server" ;; esac
-	if ver_gt "$REMOTE" "$LOCAL"; then status available "$REMOTE" "Version $REMOTE is available (installed: $LOCAL)"
+	rm -f "$UP/changelog.txt"
+	if ver_gt "$REMOTE" "$LOCAL"; then
+		# what is new, shown in the popup; optional, a release without it is fine
+		fetch changelog.txt "$UP/changelog.txt.tmp" 20 && head -c 2000 "$UP/changelog.txt.tmp" | tr -d '\r' > "$UP/changelog.txt"
+		rm -f "$UP/changelog.txt.tmp"
+		status available "$REMOTE" "Version $REMOTE is available (installed: $LOCAL)"
 	else status uptodate "$REMOTE" "NetSilver $LOCAL is up to date"; fi
 }
 

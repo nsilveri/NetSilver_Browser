@@ -17,5 +17,7 @@ mkdir -p "$REPO/dist"
 (cd "$W" && tar czf "$REPO/dist/netsilver-batocera.tgz" --owner=0 --group=0 roms system)
 (cd "$REPO/dist" && sha256sum netsilver-batocera.tgz > netsilver-batocera.tgz.sha256)
 printf '%s\n' "$VER" > "$REPO/dist/version.txt"
+# what is new: the "## <version>" section of CHANGELOG.md, without the leading "- " (shown in the update popup)
+awk -v v="$VER" '/^## /{on=($2==v); next} on && NF {sub(/^[-*] */,""); print}' "$REPO/CHANGELOG.md" > "$REPO/dist/changelog.txt" 2>/dev/null || : > "$REPO/dist/changelog.txt"
 cp "$REPO/dist/netsilver-batocera.tgz" "$REPO/netsilver-batocera.tgz"
 echo "Release $VER ready in $REPO/dist:"; ls -l "$REPO/dist"; cat "$REPO/dist/netsilver-batocera.tgz.sha256"
