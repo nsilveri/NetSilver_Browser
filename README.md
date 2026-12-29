@@ -117,12 +117,22 @@ move it with the stick and press **A** to zoom in on that spot. Press **HK** aga
    listed too.
 4. **Compatibility** shows at once whether the hash of the ROM is the one the patch wants. Then **Apply patch**.
 
-The result is a **new file** next to the base ROM, named `<ROM> (<patch>).<ext>`; the original is never changed. Update
+The result is a **new file** next to the base ROM; the original is never changed. Update
 the game lists in EmulationStation to see it.
 
 | Choose the patch | Compatible: patched ROM created | Not compatible |
 |---|---|---|
 | ![Patch list](screenshots/patcher-patches.png) | ![Patched ROM](screenshots/patcher-done.png) | ![Wrong ROM](screenshots/patcher-wrong.png) |
+
+### Name of the new ROM
+
+The name is `<ROM> (<patch>).<ext>` unless you choose another: press **A** on **Output ROM name** before applying and type it (hold **B**
+to delete quickly; an empty name goes back to the automatic one). The extension is added by itself.
+
+To rename a ROM made earlier, press **X** on it in **Previous patches**: NetSilver keeps track of the new name. Do it before you start
+playing, because saves go by file name and are not renamed. Another file is never overwritten.
+
+![Typing the name of the new ROM](screenshots/patcher-name.png)
 
 ### When a patch gets an update
 

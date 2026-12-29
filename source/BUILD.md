@@ -47,6 +47,7 @@ and adds `rompatch.c` and `rompatch.h`:
   offset bounds-checked, 128 MB limit) and reads patches and ROMs straight from zips (zlib). The page in `gui.c` compares the
   CRC-32 of the base ROM with the one in the patch; for IPS it looks for the ROM's CRC-32, MD5 or SHA-1 (OpenSSL) in the texts of the
   patch's zip. The result is a new file next to the ROM; downloaded zips with patches are kept in `downloads/patches/`.
+  Its name can be typed before applying, and changed later from the previous patches (the history follows; saves are not renamed).
   What was used is remembered in `data/patch_history.tsv` (base ROM, its CRC-32, patch, name in the zip, ROM created, copy of the base ROM; 100 at most) and
   `data/patch_roms.tsv` (base ROMs, 20 at most), to find the base ROM again when a patch is updated. Copies of
   the base ROMs are kept in `base_roms/<SHA-1>.<ext>`;
