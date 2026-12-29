@@ -200,3 +200,8 @@ cross-compiles `nsfb` for aarch64.
   The corresponding source changes are in `source/`.
 - The installer scripts and the logo: [MIT](LICENSE).
 - The package also includes sdl12-compat (zlib license) and the DejaVu fonts (their own free licenses).
+
+## Credits
+
+The BPS format was designed by byuu. The ROM patcher was tested against [Flips](https://github.com/Alcaro/Flips) by
+Alcaro; no code from it is included.
