@@ -2,7 +2,7 @@
 
 Each "## <version>" section is shown in the update popup (keep the lines short, 6 at most).
 
-## 0.1.7
+## 0.1.6.1
 - ROM patcher: choose the name of the new ROM
 - ROM patcher: rename ROMs made earlier (X in Previous patches)
 - Keyboard: hold B to keep deleting
