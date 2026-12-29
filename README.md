@@ -44,6 +44,9 @@ It is not an official NetSurf release and is not endorsed by the NetSurf project
   - the rules live in `/userdata/system/netsilver/data/download_rules.conf` (one `extension=folder` per line),
     so they can also be edited by hand.
 
+- **ROM patcher** (Menu > "ROM patcher"): applies translations and hacks in **IPS, BPS or UPS** format,
+  also from a zip, after checking the hash of the base ROM, see
+  [ROM patcher](#rom-patcher).
 - **Over-the-air updates** (Settings > "Updates"): the browser checks the latest
   [GitHub Release](https://github.com/nsilveri/NetSilver_Browser/releases) of this repository, shows the available
   version and installs it. The download is verified against the release's SHA-256 checksum before anything is
@@ -104,6 +107,66 @@ move it with the stick and press **A** to zoom in on that spot. Press **HK** aga
 | Overview: the red rectangle marks the area | After A: the page at normal size, centred on that area |
 |---|---|
 | ![Overview zoom](screenshots/zoom-overview.png) | ![Zoomed in](screenshots/zoom-in.png) |
+
+## ROM patcher
+
+1. Download a patch: `.ips`, `.bps`, `.ups`, or a `.zip` that contains one or more of them. A zip with patches is kept
+   whole in `downloads/patches/`, there is no need to unpack it.
+2. Open **Menu > ROM patcher** (or press **A** on the patch in Menu > Downloads).
+3. Choose the **Base ROM** from the roms directory (**L1/R1** jump a screenful) and the **Patch**; the ones inside zips are
+   listed too.
+4. **Compatibility** shows at once whether the hash of the ROM is the one the patch wants. Then **Apply patch**.
+
+The result is a **new file** next to the base ROM, named `<ROM> (<patch>).<ext>`; the original is never changed. Update
+the game lists in EmulationStation to see it.
+
+| Choose the patch | Compatible: patched ROM created | Not compatible |
+|---|---|---|
+| ![Patch list](screenshots/patcher-patches.png) | ![Patched ROM](screenshots/patcher-done.png) | ![Wrong ROM](screenshots/patcher-wrong.png) |
+
+### When a patch gets an update
+
+NetSilver remembers the base ROMs you used and, for every patch applied, the base ROM, the patch and the ROM created:
+
+- **Previous patches** lists them, newest first. Press **A** on one: its base ROM is selected again and the list of patches opens
+  on the downloaded file that looks like the newer version (same name, different version number). Press **A** and apply.
+- Or just choose the new patch: the base ROM it belongs to comes back by itself (by hash for BPS/UPS, by name for IPS).
+- When choosing the base ROM, the ones used before are at the top of the list.
+
+When a ROM made with an earlier version is still there, NetSilver asks what to do with it:
+
+- **Replace** puts the new version in its place **under the same file name**, so in-game saves, which go by file name, keep working
+  (save states may not suit a new version). The name keeps the old version number.
+- **Create new** leaves it alone and creates another file.
+
+| An update found for a previous patch | Replace or create new |
+|---|---|
+| ![Update found](screenshots/patcher-update.png) | ![Replace or create new](screenshots/patcher-replace.png) |
+
+**Y** pressed twice in Previous patches forgets an entry, without touching the ROMs.
+
+### Copies of the base ROMs
+
+After a patch is applied, NetSilver keeps a copy of the base ROM in `/userdata/system/netsilver/base_roms/`, out of the roms directory. If the
+original is later moved, deleted or changed, the copy is used instead (shown as "(copy)"), so updates can always be applied.
+
+- One ROM is stored once, however many patches it gets. It is stored unzipped, so it takes as much room as the ROM itself.
+- No copy is made if it would leave less than 256 MB free. **Keep base ROM copies** on the same page turns copies off.
+- When you forget the last patch of a ROM, NetSilver offers to delete its copy.
+- The copies are not part of the installer's backup, and uninstalling together with the data deletes them.
+
+### How the check works
+
+
+- **BPS and UPS** patches contain the CRC-32 of the ROM they are for. If it differs, nothing is applied.
+- **IPS** patches contain no hash. If the zip has a read-me that quotes the CRC-32, MD5 or SHA-1 of your ROM, it is reported as
+  compatible. Otherwise NetSilver says it cannot be checked, shows the CRC-32 of the ROM (to compare with the patch's web
+  page) and asks before applying.
+- For SNES ROMs with a 512-byte copier header, BPS and UPS patches made for the headerless ROM are recognised and the
+  header is dropped. For IPS you need the version (with or without header) the patch asks for.
+
+A base ROM inside a `.zip` works too, if the zip holds just one ROM; the patched ROM is saved unzipped. ROMs up to 128 MB.
+Other formats (xdelta, PPF) are not supported.
 
 ## Install (from Windows)
 

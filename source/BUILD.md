@@ -19,8 +19,9 @@ the browser's user-agent string.
 ## What the patch changes
 
 `netsurf-3.11-framebuffer-joypad.patch` (applies with `patch -p1` to the
-`netsurf-all-3.11` tree) touches 8 files in `netsurf/frontends/framebuffer/`:
-`gui.c`, `framebuffer.c`, `framebuffer.h`, `clipboard.c`, `clipboard.h`, `fbtk.h`,
+`netsurf-all-3.11` tree) touches 9 files in `netsurf/frontends/framebuffer/`
+and adds `rompatch.c` and `rompatch.h`:
+`Makefile`, `gui.c`, `framebuffer.c`, `framebuffer.h`, `clipboard.c`, `clipboard.h`, `fbtk.h`,
 `fbtk/text.c`, `fbtk/scroll.c`. It adds:
 
 - gamepad control of the browser: an on-screen menu and a virtual keyboard driven by the
@@ -42,6 +43,13 @@ the browser's user-agent string.
 - over-the-air updates: Settings > Updates runs `update.sh` (from `tools/`, installed next to `nsfb`), which checks the
   latest GitHub Release, verifies its SHA-256, installs it keeping the previous version for a rollback, and reports in
   `update/status`; the browser only shows that status and closes after an update (see `RELEASING.md`);
+- a ROM patcher (Menu > Patch ROM): `rompatch.c` applies IPS, BPS and UPS patches (format detected from the contents, every
+  offset bounds-checked, 128 MB limit) and reads patches and ROMs straight from zips (zlib). The page in `gui.c` compares the
+  CRC-32 of the base ROM with the one in the patch; for IPS it looks for the ROM's CRC-32, MD5 or SHA-1 (OpenSSL) in the texts of the
+  patch's zip. The result is a new file next to the ROM; downloaded zips with patches are kept in `downloads/patches/`.
+  What was used is remembered in `data/patch_history.tsv` (base ROM, its CRC-32, patch, name in the zip, ROM created, copy of the base ROM; 100 at most) and
+  `data/patch_roms.tsv` (base ROMs, 20 at most), to find the base ROM again when a patch is updated. Copies of
+  the base ROMs are kept in `base_roms/<SHA-1>.<ext>`;
 - clipboard and text-field tweaks needed by the virtual keyboard.
 
 ### Settings keys (in `settings.conf`)
@@ -54,6 +62,7 @@ the browser's user-agent string.
 | (menu) Impostazioni > Pulsanti | | the same `pad_*` and `pad_layout` keys, editable from the gamepad menu (conflicts swap the two actions) |
 | `pad_click`, `pad_rclick`, `pad_back`, `pad_forward`, `pad_pagedown`, `pad_pageup`, `pad_keyboard`, `pad_menu`, `pad_quick`, `pad_bookmark`, `pad_zoom`, `pad_scrollup`, `pad_scrolldown`, `pad_slow` | `south east north west l1 r1 l2 r2 select start mode l3 r3` or `none` | button of each browsing action (`pad_quick` = popup with back, forward, reload, stop, home, add bookmark, set current page as home; default `select`; `pad_rclick` defaults to none); the menu action can never be lost |
 | `download_sort` | `1` (default), `0` | sort finished downloads into the roms folders |
+| `keep_base_roms` | `1` (default), `0` | ROM patcher: keep a copy of the base ROMs that were patched |
 | `roms_dir` | path (default `/userdata/roms`) | where the sorted ROMs go |
 | `download_dir` | path | where downloads are saved |
 | `bar_theme` | `0`-`4` | colour theme of bars, icons, scrollbars, the menu and the on-screen keyboard |
